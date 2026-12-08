@@ -25,9 +25,8 @@ Session.vim
 /tmp/
 .cpcache/
 .cljconf/**/history
-/.lsp
 .cache/
-.clj-kondo/
+.clj-kondo/imports
 .lnvim.fnl
 .lnvim.lua
 .nvim.lua
