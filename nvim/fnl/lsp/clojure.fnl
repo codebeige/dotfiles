@@ -17,6 +17,11 @@
        : buffer
        :desc "Cycle collection"}])))
 
+(fn lsp-config-root [file]
+  (case (vim.fs.find ".lsp/config.edn" {:path (vim.fs.dirname file)
+                                        :upward true})
+    [found] (-> found vim.fs.dirname vim.fs.dirname)))
+
 (local root-markers
   ["deps.edn" "shadow-cljs.edn" "project.clj" "build.boot" "bb.edn" ".git"])
 
@@ -24,7 +29,8 @@
   (if (vim.startswith file "zipfile://")
     (let [clients (vim.lsp.get_clients {: name})]
       (. clients (length clients) :root_dir))
-    (vim.fs.root file root-markers)))
+    (or (lsp-config-root file)
+        (vim.fs.root file root-markers))))
 
 (fn root-dir [buffer f]
   (-> buffer vim.api.nvim_buf_get_name root-dir* f))
