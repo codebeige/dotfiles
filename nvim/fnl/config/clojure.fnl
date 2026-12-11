@@ -8,7 +8,7 @@
 
   (set vim.g.clojure_fuzzy_indent true)
   (set vim.g.clojure_fuzzy_indent_patterns
-       ["^with" "^def" "^let" "-as$" "def$" "^reg-" "-loop$""^for-"])
+       ["^with" "^def" "^let" "-as$" "def$" "^reg-" "-loop$" "^for-"])
   (set vim.g.clojure_fuzzy_indent_blacklist
        ["-fn$" "\\v^with-%(meta|loading-context)$"])
   (set vim.g.clojure_special_indent_words
@@ -21,7 +21,8 @@
 
   (fn init-buffer []
     (when (not vim.b.config_clojure_loaded)
-      (set vim.bo.lispwords (.. vim.bo.lispwords ",cond,try,async"))
+      (vim.opt_local.lispwords:append ["cond" "try" "async"])
+      (set vim.bo.indentexpr "v:lua.require'lib.clojure'.indent()")
       (set vim.b.config_clojure_loaded true)))
 
   (let [group (vim.api.nvim_create_augroup :config.clojure {:clear true})]
