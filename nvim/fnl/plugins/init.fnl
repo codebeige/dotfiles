@@ -62,8 +62,6 @@
     :config :projectionist/config}
    {:github "tpope/vim-unimpaired"
     :config :unimpaired/config}
-   {:github "tpope/vim-vinegar"
-    :config :vinegar/config}
    {:github "windwp/nvim-autopairs"
     :config :autopairs/config}
    {:github "windwp/nvim-ts-autotag"

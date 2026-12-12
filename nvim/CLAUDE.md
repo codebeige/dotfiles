@@ -22,9 +22,12 @@ This is a Neovim configuration written primarily in **Fennel** (a Lisp that comp
 - `fnl/config/base.fnl` — Neovim options (set before plugins)
 - `fnl/config/init.fnl` — post-plugin setup orchestrator
 - `fnl/config/<lang>.fnl` — language-specific settings (clojure, fennel)
+- `fnl/config/dir.fnl`: settings, which-key bindings and autocmds for the builtin directory browser (`:h dir`), which replaces netrw and vim-vinegar since Neovim 0.13. The logic lives in `fnl/lib/dir.fnl`: vinegar style keys, netrw style file operations, dotfile hiding and sorting.
+  - Navbar: a listing in a fixed-width window on the left (`<Leader>--` opens it or focuses it and reveals the current file, `<Leader>-q` closes it). It is marked by `w:dir_navbar` and set `'winpinned'`, so `:only` keeps it. Files opened in it move to the main window, so it keeps showing the listing.
+  - Unlisting: listings are kept out of the buffer list, as netrw did. Both the browser and `:edit` set `'buflisted'` again, so it is cleared on `DirReadPost` and on `BufEnter`.
 - `fnl/lsp/init.fnl` — LSP orchestrator; each server in `fnl/lsp/<name>.fnl` exports `{name, config}` and is enabled via `vim.lsp.enable` (native 0.12+ LSP config)
 - `fnl/lsp/shared.fnl` — shared LspAttach autocmd and keybindings
-- `fnl/lib/` — utility modules (highlight helpers, lualine components, LSP utils)
+- `fnl/lib/` — utility modules (highlight helpers, lualine components, LSP utils, directory browser)
 
 **Plugin management**: Uses Neovim 0.12's built-in `vim.pack` package manager. Lockfile is `nvim-pack-lock.json` (auto-managed). Personal plugins (`codebeige` org) prefer dev copies from `~/src/` with GitHub fallback.
 

@@ -1,18 +1,20 @@
-(local highlight (require :config.highlight))
-(local diagnostic (require :config.diagnostic))
-(local terminal (require :config.terminal))
 (local clojure (require :config.clojure))
+(local diagnostic (require :config.diagnostic))
+(local dir (require :config.dir))
 (local fennel (require :config.fennel))
 (local golang (require :config.golang))
+(local highlight (require :config.highlight))
 (local lsp (require :lsp))
+(local terminal (require :config.terminal))
 
 (fn setup []
-  (highlight.setup)
-  (diagnostic.setup)
-  (terminal.setup)
   (clojure.setup)
+  (diagnostic.setup)
+  (dir.setup)
   (fennel.setup)
   (golang.setup)
-  (lsp.setup))
+  (highlight.setup)
+  (lsp.setup)
+  (terminal.setup))
 
 {: setup}
