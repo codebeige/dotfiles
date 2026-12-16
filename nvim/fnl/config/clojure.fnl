@@ -22,7 +22,6 @@
   (fn init-buffer []
     (when (not vim.b.config_clojure_loaded)
       (vim.opt_local.lispwords:append ["cond" "try" "async"])
-      (set vim.bo.indentexpr "v:lua.require'lib.clojure'.indent()")
       (set vim.b.config_clojure_loaded true)))
 
   (let [group (vim.api.nvim_create_augroup :config.clojure {:clear true})]
