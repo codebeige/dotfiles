@@ -1,11 +1,3 @@
-(local cmp-nvim-lsp (require :cmp_nvim_lsp))
-
-(local capabilities
-  (vim.tbl_deep_extend
-    :force
-    (vim.lsp.protocol.make_client_capabilities)
-    (cmp-nvim-lsp.default_capabilities)))
-
 (fn on-attach [{:buf buffer : data}]
   (let [which-key (require :which-key)
         fzf (require :fzf-lua)
@@ -85,8 +77,6 @@
   (vim.api.nvim_set_hl 0 :LspReferenceWrite {:link :LspReferenceText}))
 
 (fn setup []
-  (set (. vim.lsp.config :*) {: capabilities})
-
   (let [group (vim.api.nvim_create_augroup :lsp.shared {:clear true})]
     (vim.api.nvim_create_autocmd :LspAttach
                                  {:callback (fn [e] (on-attach e) nil)
@@ -98,5 +88,4 @@
                                   : group})
     (update-colorscheme)))
 
-{: capabilities
- : setup}
+{: setup}

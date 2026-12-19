@@ -1,4 +1,5 @@
 (local clojure (require :config.clojure))
+(local completion (require :config.completion))
 (local diagnostic (require :config.diagnostic))
 (local dir (require :config.dir))
 (local fennel (require :config.fennel))
@@ -11,6 +12,7 @@
 
 (fn setup []
   (clojure.setup)
+  (completion.setup)
   (diagnostic.setup)
   (dir.setup)
   (fennel.setup)

@@ -8,26 +8,6 @@
       "rev": "af0b35046e0f023e95e3aea7de711d696f6a335b",
       "src": "https://github.com/codebeige/canvas.nvim.git"
     },
-    "cmp-buffer": {
-      "rev": "b74fab3656eea9de20a9b8116afa3cfc4ec09657",
-      "src": "https://github.com/hrsh7th/cmp-buffer.git"
-    },
-    "cmp-cmdline": {
-      "rev": "d126061b624e0af6c3a556428712dd4d4194ec6d",
-      "src": "https://github.com/hrsh7th/cmp-cmdline.git"
-    },
-    "cmp-nvim-lsp": {
-      "rev": "cd4ee08a988deb47ac3726f418fb27fe1a95729d",
-      "src": "https://github.com/hrsh7th/cmp-nvim-lsp.git"
-    },
-    "cmp-path": {
-      "rev": "c642487086dbd9a93160e1679a1327be111cbc25",
-      "src": "https://github.com/hrsh7th/cmp-path.git"
-    },
-    "cmp-snippy": {
-      "rev": "6e39210aa3a74e2bf6462f492eaf0d436cd2b7d3",
-      "src": "https://github.com/dcampos/cmp-snippy.git"
-    },
     "conjure": {
       "rev": "f01c94468247439b6b1067560a9a3e19e96e06d5",
       "src": "https://github.com/Olical/conjure.git"
@@ -75,10 +55,6 @@
     "nvim-autopairs": {
       "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
       "src": "https://github.com/windwp/nvim-autopairs.git"
-    },
-    "nvim-cmp": {
-      "rev": "fe29aba4117227a6df637bc41e4b4fb4e98864a0",
-      "src": "https://github.com/hrsh7th/nvim-cmp.git"
     },
     "nvim-snippy": {
       "rev": "fb49f5cf32bd20d0aa8804648c15775ace2fc66a",

@@ -5,7 +5,6 @@
   (set vim.g.maplocalleader ",")
 
   (set vim.o.colorcolumn "80")
-  (set vim.opt.completeopt [:menu :menuone :noselect])
   (set vim.o.conceallevel 2)
   (set vim.o.cursorline true)
   (vim.opt.diffopt:prepend :vertical)

@@ -8,18 +8,11 @@
    {:github "Olical/conjure"
     :init :conjure/init
     :config :conjure/config}
-   {:github "dcampos/cmp-snippy"}
    {:github "egberts/vim-syntax-ebnf"}
-   {:github "hrsh7th/cmp-buffer"}
-   {:github "hrsh7th/cmp-cmdline"}
-   {:github "hrsh7th/cmp-nvim-lsp"}
-   {:github "hrsh7th/cmp-path"}
    {:github "base16-project/base16-vim"
     :config :base16/config}
    {:github "clojure-vim/vim-jack-in"}
    {:github "radenling/vim-dispatch-neovim"}
-   {:github "hrsh7th/nvim-cmp"
-    :config :cmp/config}
    {:github "folke/which-key.nvim"
     :config :which-key/config}
    {:github "guns/vim-sexp"
