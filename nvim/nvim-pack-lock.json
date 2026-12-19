@@ -136,10 +136,6 @@
       "rev": "7cafff6a9e0a1b54364b26a87f1efe749f8fb96b",
       "src": "https://github.com/romainl/vim-qf.git"
     },
-    "vim-repeat": {
-      "rev": "65846025c15494983dafe5e3b46c8f88ab2e9635",
-      "src": "https://github.com/tpope/vim-repeat.git"
-    },
     "vim-sexp": {
       "rev": "b2ff4532c5913f539fe96fd8425e0e150ab21997",
       "src": "https://github.com/guns/vim-sexp.git"

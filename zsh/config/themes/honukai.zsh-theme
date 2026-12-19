@@ -1,1 +1,0 @@
-honukai/honukai.zsh-theme
