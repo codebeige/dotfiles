@@ -92,18 +92,6 @@
       "rev": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
       "src": "https://github.com/windwp/nvim-ts-autotag.git"
     },
-    "nvim-web-devicons": {
-      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
-      "src": "https://github.com/nvim-tree/nvim-web-devicons.git"
-    },
-    "octo.nvim": {
-      "rev": "4b229445735c394ad9659ab28dc9285a26782356",
-      "src": "https://github.com/pwntester/octo.nvim.git"
-    },
-    "plenary.nvim": {
-      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
-      "src": "https://github.com/nvim-lua/plenary.nvim.git"
-    },
     "rig.nvim": {
       "rev": "47e35713a76272d6317c09b8bd15ff50d5b94947",
       "src": "https://github.com/codebeige/rig.nvim.git"

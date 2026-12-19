@@ -2,7 +2,6 @@
   [{:github "codebeige/rig.nvim"
     :build :rig/build}
    {:github "rktjmp/fwatch.nvim"}
-   {:github "nvim-lua/plenary.nvim"}
    {:github "tpope/vim-dispatch"}
    {:github "tpope/vim-repeat"}
    {:github "dcampos/nvim-snippy"
@@ -40,11 +39,8 @@
     :config :mini-align/config}
    {:github "nvim-mini/mini.surround"
     :config :mini-surround/config}
-   {:github "nvim-tree/nvim-web-devicons"}
    {:github "nvim-treesitter/nvim-treesitter-textobjects"}
    {:github "Olical/nfnl"}
-   {:github "pwntester/octo.nvim"
-    :config :octo/config}
    {:github "romainl/vim-qf"
     :init :qf/init}
    {:github "romus204/tree-sitter-manager.nvim"
