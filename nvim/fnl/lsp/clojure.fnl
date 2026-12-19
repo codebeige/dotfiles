@@ -1,3 +1,5 @@
+(local format (require :config.format))
+
 (local name :clojure-lsp)
 
 (fn code-action [client cmd line column]
@@ -10,6 +12,8 @@
     n (code-action client :cycle-coll (pick-values 2 (n:start)))))
 
 (fn on-attach [client buffer]
+  (set (. vim.bo buffer :formatexpr)
+       (format.lisp-formatexpr vim.lsp.formatexpr))
   (let [which-key (require :which-key)]
     (which-key.add
       [{1 "grc"
