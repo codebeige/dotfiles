@@ -4,19 +4,27 @@
 (fn running? []
   (= 0 (vim.fn.eval "has_key(FugitiveResult(bufnr()), 'exit_status')")))
 
+(fn map-close [buf rhs]
+  (vim.keymap.set :n "gq" rhs {:buffer buf
+                               :expr true
+                               :nowait true
+                               :desc "Close git window"}))
+
 (fn close-output []
-  (if (running?) "<Cmd>close<CR>" "gq"))
+  (if (running?) "<Cmd>close<CR>" "<Cmd>bdelete<CR>"))
 
-(fn keep-running [buf]
+(fn close-object []
+  (if (< 1 (vim.fn.winnr "$")) "<Cmd>close<CR>" "<Cmd>bdelete<CR>"))
+
+(fn set-up-output [{: buf}]
   (when (running?)
-    (set (. vim.bo buf :bufhidden) :hide)))
+    (set (. vim.bo buf :bufhidden) :hide)
+    (map-close buf close-output))
+  nil)
 
-(fn map-close [buf]
-  (vim.keymap.set :n "q" close-output {:buffer buf
-                                       :expr true
-                                       :remap true
-                                       :nowait true
-                                       :desc "Close git output"}))
+(fn set-up-object [{: buf}]
+  (map-close buf close-object)
+  nil)
 
 (fn config []
   (let [which-key (require :which-key)
@@ -26,12 +34,9 @@
                                                            nil)
                                                :pattern "fugitive://*"
                                                : group})
-    (vim.api.nvim_create_autocmd :User {:callback (fn [{: buf}]
-                                                    (keep-running buf)
-                                                    (map-close buf)
-                                                    nil)
-                                        :pattern :FugitivePager
-                                        : group})
+    (each [pattern callback (pairs {:FugitivePager set-up-output
+                                    :FugitiveObject set-up-object})]
+      (vim.api.nvim_create_autocmd :User {: pattern : callback : group}))
 
     (which-key.add
       [{1 "<Leader>g" :group "git"}
