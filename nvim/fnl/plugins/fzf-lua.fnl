@@ -23,7 +23,7 @@
         actions (require :fzf-lua.actions)
         which-key (require :which-key)]
     (fzf.setup
-      {1 :telescope
+      {1 :default
        :defaults {:file_icons false}
        :files {:hidden false}
        :lsp {:symbols {:symbol_style 3}}
