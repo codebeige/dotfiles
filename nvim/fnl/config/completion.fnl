@@ -1,10 +1,8 @@
 (local lsp-source "Fv:lua.require'config.completion'.complete")
-(local snippet-source "Fv:lua.require'plugins.snippy'.complete^5")
 (local buffer-sources [".^8" "w^5" "b^5"])
 
 (fn skip-buffer-words [buffer]
-  (set (. vim.bo buffer :complete)
-       (table.concat [lsp-source snippet-source] ",")))
+  (set (. vim.bo buffer :complete) lsp-source))
 
 (fn typed-word []
   (let [line (vim.fn.getline ".")]
@@ -44,17 +42,12 @@
     {: sortText} sortText
     _ item.word))
 
-(fn source-rank [item]
-  (if (vim.tbl_get item :user_data :snippy) 1
-      (lsp-item item) 2
-      3))
-
 (fn better-match? [a b]
-  (let [rank-a (source-rank a)
-        rank-b (source-rank b)
+  (let [lsp-a? (not= nil (lsp-item a))
+        lsp-b? (not= nil (lsp-item b))
         score-a (or a._fuzzy_score 0)
         score-b (or b._fuzzy_score 0)]
-    (if (not= rank-a rank-b) (< rank-a rank-b)
+    (if (not= lsp-a? lsp-b?) lsp-a?
         (not= score-a score-b) (< score-b score-a)
         (< (sort-text a) (sort-text b)))))
 
@@ -68,7 +61,7 @@
 (fn setup []
   (set vim.o.autocomplete true)
   (set vim.opt.complete
-       [lsp-source snippet-source (unpack buffer-sources)])
+       [lsp-source (unpack buffer-sources)])
   (set vim.opt.completeopt [:menuone :noselect :popup :fuzzy])
   (set vim.opt.wildmode ["noselect:lastused" :full])
   (set vim.opt.wildoptions [:pum :fuzzy])

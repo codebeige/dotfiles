@@ -56,10 +56,6 @@
       "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
       "src": "https://github.com/windwp/nvim-autopairs.git"
     },
-    "nvim-snippy": {
-      "rev": "fb49f5cf32bd20d0aa8804648c15775ace2fc66a",
-      "src": "https://github.com/dcampos/nvim-snippy.git"
-    },
     "nvim-treesitter-textobjects": {
       "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects.git"

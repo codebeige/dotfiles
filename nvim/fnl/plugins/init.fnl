@@ -3,8 +3,6 @@
     :build :rig/build}
    {:github "rktjmp/fwatch.nvim"}
    {:github "tpope/vim-dispatch"}
-   {:github "dcampos/nvim-snippy"
-    :config :snippy/config}
    {:github "Olical/conjure"
     :init :conjure/init
     :config :conjure/config}
