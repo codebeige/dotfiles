@@ -2,7 +2,8 @@
   (set vim.g.conjure#eval#gsubs {:do-comment ["^%(comment[%s%c]" "(do "]})
   (set vim.g.conjure#eval#mapping#prefix "<LocalLeader>")
   (set vim.g.conjure#mapping#doc_word false)
-  (set vim.g.conjure#completion#omnifunc false))
+  (set vim.g.conjure#completion#omnifunc false)
+  (set vim.g.conjure#log#hud#border :rounded))
 
 (fn config []
   (let [which-key (require :which-key)
