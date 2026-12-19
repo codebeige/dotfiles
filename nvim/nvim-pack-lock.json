@@ -44,6 +44,10 @@
       "rev": "a691f7349dc66285cd75a1a698dd28bca45f2bf8",
       "src": "https://github.com/rktjmp/fwatch.nvim.git"
     },
+    "fzf-lua": {
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+      "src": "https://github.com/ibhagwan/fzf-lua.git"
+    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim.git"
@@ -69,7 +73,7 @@
       "src": "https://github.com/Olical/nfnl.git"
     },
     "nvim-autopairs": {
-      "rev": "3172f40c16563db871a58f20d205c710ad782311",
+      "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
       "src": "https://github.com/windwp/nvim-autopairs.git"
     },
     "nvim-cmp": {
@@ -107,18 +111,6 @@
     "spaceless.nvim": {
       "rev": "927fb0afb416ea39306af5842c247d810dfd5938",
       "src": "https://github.com/lewis6991/spaceless.nvim.git"
-    },
-    "telescope-fzf-native.nvim": {
-      "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
-      "src": "https://github.com/nvim-telescope/telescope-fzf-native.nvim.git"
-    },
-    "telescope-ui-select.nvim": {
-      "rev": "6e51d7da30bd139a6950adf2a47fda6df9fa06d2",
-      "src": "https://github.com/nvim-telescope/telescope-ui-select.nvim.git"
-    },
-    "telescope.nvim": {
-      "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
-      "src": "https://github.com/nvim-telescope/telescope.nvim.git"
     },
     "tree-sitter-manager.nvim": {
       "rev": "81d83444d3ad56f613b70510a54313b44963a868",

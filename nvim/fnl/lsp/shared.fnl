@@ -8,7 +8,7 @@
 
 (fn on-attach [{:buf buffer : data}]
   (let [which-key (require :which-key)
-        telescope (require :telescope.builtin)
+        fzf (require :fzf-lua)
         client (vim.lsp.get_client_by_id data.client_id)
         group (vim.api.nvim_create_augroup (string.format "lsp.shared.%d" buffer) {:clear true})]
 
@@ -20,11 +20,11 @@
     (when (client:supports_method :textDocument/publishDiagnostics)
       (which-key.add
         [{1 "<LocalLeader>bd" 2 #(vim.diagnostic.setloclist) : buffer :desc "List diagnostics"}
-         {1 "<LocalLeader>fd" 2 #(telescope.diagnostics) : buffer :desc "Diagnostics"}]))
+         {1 "<LocalLeader>fd" 2 #(fzf.diagnostics_workspace) : buffer :desc "Diagnostics"}]))
 
     (when (client:supports_method :textDocument/references)
       (which-key.add
-        [{1 "<LocalLeader>fr" 2 #(telescope.lsp_references) : buffer :desc "References"}
+        [{1 "<LocalLeader>fr" 2 #(fzf.lsp_references) : buffer :desc "References"}
          {1 "grr" 2 #(vim.lsp.buf.references) : buffer :desc "List references"}]))
 
     (when (client:supports_method :textDocument/implementation)
@@ -33,7 +33,7 @@
 
     (when (client:supports_method :textDocument/documentSymbol)
       (which-key.add
-        [{1 "<LocalLeader>fs" 2 #(telescope.lsp_document_symbols) : buffer :desc "Document symbols"}
+        [{1 "<LocalLeader>fs" 2 #(fzf.lsp_document_symbols) : buffer :desc "Document symbols"}
          {1 "gO"  2 #(vim.lsp.buf.document_symbol) : buffer :desc "List symbols in buffer"}]))
 
     (when (client:supports_method :textDocument/signatureHelp)
@@ -77,7 +77,7 @@
 
     (when (client:supports_method :workspace/symbol)
       (which-key.add
-        [{1 "<LocalLeader>fS" 2 #(telescope.lsp_workspace_symbols) : buffer :desc "Workspace symbols"}]))))
+        [{1 "<LocalLeader>fS" 2 #(fzf.lsp_workspace_symbols) : buffer :desc "Workspace symbols"}]))))
 
 (fn update-colorscheme []
   (vim.api.nvim_set_hl 0 :LspReferenceText {:link :Visual})

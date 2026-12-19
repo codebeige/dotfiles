@@ -11,6 +11,7 @@
         octo (require :octo)]
     (vim.api.nvim_del_user_command :Octo)
     (octo.setup {:enable_builtin true
+                 :picker :fzf-lua
                  :gh_env {:GH_TOKEN token}})
     (vim.cmd (.. "Octo " opts.args))))
 

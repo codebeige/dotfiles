@@ -16,9 +16,6 @@
    {:github "hrsh7th/cmp-cmdline"}
    {:github "hrsh7th/cmp-nvim-lsp"}
    {:github "hrsh7th/cmp-path"}
-   {:github "nvim-telescope/telescope-ui-select.nvim"}
-   {:github "nvim-telescope/telescope-fzf-native.nvim"
-    :build :telescope-fzf-native/build}
    {:github "base16-project/base16-vim"
     :config :base16/config}
    {:github "clojure-vim/vim-jack-in"}
@@ -30,6 +27,8 @@
    {:github "guns/vim-sexp"
     :init :sexp/init
     :config :sexp/config}
+   {:github "ibhagwan/fzf-lua"
+    :config :fzf-lua/config}
    {:github "jaawerth/fennel.vim"}
    {:github "lewis6991/spaceless.nvim"}
    {:github "nvim-lualine/lualine.nvim"
@@ -41,8 +40,6 @@
     :config :mini-align/config}
    {:github "nvim-mini/mini.surround"
     :config :mini-surround/config}
-   {:github "nvim-telescope/telescope.nvim"
-    :config :telescope/config}
    {:github "nvim-tree/nvim-web-devicons"}
    {:github "nvim-treesitter/nvim-treesitter-textobjects"}
    {:github "Olical/nfnl"}

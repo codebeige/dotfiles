@@ -1,6 +1,5 @@
 (local disabled-filetypes
   ["" ; disable when filetype is unknown (e.g., during setup)
-   :TelescopePrompt
    :clojure :fennel :scheme :lisp :timl])
 
 (fn config []

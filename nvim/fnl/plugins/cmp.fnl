@@ -35,8 +35,8 @@
                           :<C-N> (cmp.mapping (cmp.mapping.select_next_item) [:i :c])
                           :<C-P> (cmp.mapping (cmp.mapping.select_prev_item) [:i :c])
                           :<CR>  (cmp.mapping (cmp.mapping.confirm {:select false}) [:i :c])
-                          :<C-D> (cmp.mapping (cmp.mapping.scroll_docs 5) [:i :c])
-                          :<C-U> (cmp.mapping (cmp.mapping.scroll_docs -5) [:i :c])
+                          :<C-F> (cmp.mapping (cmp.mapping.scroll_docs 5) [:i :c])
+                          :<C-B> (cmp.mapping (cmp.mapping.scroll_docs -5) [:i :c])
                           :<C-E> (cmp.mapping (cmp.mapping.abort) [:i :c])
                           :<Esc> (cmp.mapping (exit cmp) [:i :c])
                           :<C-L> (cmp.mapping (exit cmp) [:i :c])}
