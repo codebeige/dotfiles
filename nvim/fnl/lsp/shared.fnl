@@ -19,6 +19,11 @@
         [{1 "<LocalLeader>fr" 2 #(fzf.lsp_references) : buffer :desc "References"}
          {1 "grr" 2 #(vim.lsp.buf.references) : buffer :desc "List references"}]))
 
+    (when (and (not= :clojure-lsp client.name)
+               (client:supports_method :textDocument/prepareCallHierarchy))
+      (which-key.add
+        [{1 "<LocalLeader>fc" 2 #(fzf.lsp_incoming_calls) : buffer :desc "Incoming calls"}]))
+
     (when (client:supports_method :textDocument/implementation)
       (which-key.add
         [{1 "gri" 2 #(vim.lsp.buf.implementation)  : buffer :desc "List implementations"}]))
