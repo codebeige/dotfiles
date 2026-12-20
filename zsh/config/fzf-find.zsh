@@ -61,14 +61,113 @@ fzf-find-text-widget() {
   zle reset-prompt
 }
 
-() {
-  local name
-  for name in project recent text; do
-    zle -N fzf-find-$name-widget
+fzf-find-key-name() {
+  local key=$1 name=
+  local -A special=(
+    '^[[A' '<Up>' '^[[B' '<Down>' '^[[C' '<Right>' '^[[D' '<Left>'
+    '^[OA' '<Up>' '^[OB' '<Down>' '^[OC' '<Right>' '^[OD' '<Left>'
+    '^[[H' '<Home>' '^[[F' '<End>' '^[OH' '<Home>' '^[OF' '<End>'
+    '^[[Z' '<S-Tab>' '^[[3~' '<Del>' '^[[3;5~' '<C-Del>'
+    ' ' '<Space>'
+  )
+  if [[ -n $special[$key] ]]; then
+    REPLY=$special[$key]
+    return
+  fi
+  while [[ -n $key ]]; do
+    case $key in
+      '^['*) name+='<Esc>'; key=${key[3,-1]} ;;
+      '^?'*) name+='<BS>'; key=${key[3,-1]} ;;
+      '^I'*) name+='<Tab>'; key=${key[3,-1]} ;;
+      '^M'*) name+='<CR>'; key=${key[3,-1]} ;;
+      '^'?*) name+="<C-${(L)key[2]}>"; key=${key[3,-1]} ;;
+      *) name+=$key[1]; key=${key[2,-1]} ;;
+    esac
+  done
+  REPLY=$name
+}
+
+fzf-find-keys() {
+  local mode keymap line key widget description REPLY
+  for mode keymap in insert main normal vicmd; do
+    for line in "${(@f)$(bindkey -M $keymap)}"; do
+      widget=${line##* }
+      key=${${line% *}#\"}
+      key=${key%\"}
+      [[ $line == *'"-"'* ]] && continue
+      case $widget in
+        self-insert|undefined-key|digit-argument) continue ;;
+        bracketed-paste|which-key-menu) continue ;;
+      esac
+      fzf-find-key-name $key
+      description=${which_key_descriptions[$widget]:-${widget//-/ }}
+      print -r -- "${(r:12:)REPLY} ${(r:7:)mode} $description"$'\t'$widget
+    done
   done
 }
 
-bindkey '^fp' fzf-find-project-widget
-bindkey '^fr' fzf-find-recent-widget
-bindkey '^fd' fzf-cd-widget
-bindkey '^fg' fzf-find-text-widget
+fzf-find-key-widget() {
+  local widget
+  widget=$(
+    fzf-find-keys |
+    fzf --no-multi --delimiter='\t' --with-nth=1 --tiebreak=begin \
+      --no-hscroll |
+    cut -f2
+  )
+  zle reset-prompt
+  [[ -z $widget ]] || zle $widget
+}
+
+fzf-find-command-entry() {
+  local name=$1 type=$2 detail=${3//[$'\t\n']/ } shown=$4
+  local label=$name
+  (( $#name < 24 )) && label=${(r:24:)name}
+  label+=" ${(r:8:)type} ${shown:+$detail}"
+  print -r -- "$label"$'\t'"$name"$'\t'"$type"$'\t'"$detail"
+}
+
+fzf-find-commands() {
+  local name
+  for name in ${(ko)aliases}; do
+    fzf-find-command-entry "$name" alias "$aliases[$name]" shown
+  done
+  for name in ${(ko)functions[(I)[^_]*]}; do
+    fzf-find-command-entry "$name" function "$functions_source[$name]"
+  done
+  for name in ${(ko)builtins}; do
+    fzf-find-command-entry "$name" builtin
+  done
+  for name in ${(ko)commands}; do
+    fzf-find-command-entry "$name" command "$commands[$name]"
+  done
+}
+
+fzf-find-command-widget() {
+  local preview='
+    case {3} in
+      alias) printf "%s\n" {4} ;;
+      function) rg -F -A 40 --color=never -- {2}"()" {4} ||
+        echo "defined in "{4} ;;
+      builtin) man zshbuiltins | col -bx |
+        awk -v name={2} "/^      ? ?[^ ]/ { show = (\$1 == name) } show" ;;
+      command) echo {4}; echo
+        man {2} 2>/dev/null | col -bx ;;
+    esac'
+  local name
+  name=$(
+    fzf-find-commands |
+    fzf --no-multi --delimiter='\t' --with-nth=1 --tiebreak=begin \
+      --no-hscroll \
+      --preview "$preview" |
+    cut -f2
+  )
+  [[ -n $name ]] && LBUFFER+="$name "
+  zle reset-prompt
+}
+
+() {
+  local name
+  for name in project recent text key command; do
+    zle -N fzf-find-$name-widget
+  done
+}

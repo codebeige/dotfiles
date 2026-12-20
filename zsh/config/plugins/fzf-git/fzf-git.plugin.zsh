@@ -110,21 +110,20 @@ fzf-git-history() {
   cut -f2
 }
 
-# bindings
-bind-fzf-git-widget() {
-  eval "${2}-widget() { local result=\$($2 | join-lines); zle reset-prompt; LBUFFER+=\$result }"
-  eval "zle -N ${2}-widget"
-  eval "bindkey '$1' ${2}-widget"
+# widgets
+define-fzf-git-widget() {
+  eval "${1}-widget() { local result=\$($1 | join-lines); zle reset-prompt; LBUFFER+=\$result }"
+  eval "zle -N ${1}-widget"
 }
 
-bind-fzf-git-widget '^gf' fzf-git-file
-bind-fzf-git-widget '^gb' fzf-git-branch
-bind-fzf-git-widget '^gt' fzf-git-tag
-bind-fzf-git-widget '^gh' fzf-git-hash
-bind-fzf-git-widget '^gr' fzf-git-remote
-bind-fzf-git-widget '^gs' fzf-git-search
-bind-fzf-git-widget '^gz' fzf-git-stash
-bind-fzf-git-widget '^go' fzf-git-reflog
-bind-fzf-git-widget '^gl' fzf-git-history
+define-fzf-git-widget fzf-git-file
+define-fzf-git-widget fzf-git-branch
+define-fzf-git-widget fzf-git-tag
+define-fzf-git-widget fzf-git-hash
+define-fzf-git-widget fzf-git-remote
+define-fzf-git-widget fzf-git-search
+define-fzf-git-widget fzf-git-stash
+define-fzf-git-widget fzf-git-reflog
+define-fzf-git-widget fzf-git-history
 
-unset -f bind-fzf-git-widget
+unset -f define-fzf-git-widget
