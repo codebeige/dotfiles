@@ -2,9 +2,9 @@
 # ------
 function () {
   local bindings=(
-    ctrl-a:select-all
-    ctrl-d:deselect-all
-    ctrl-o:toggle-all
+    ctrl-a:toggle-all
+    ctrl-b:preview-page-up
+    ctrl-f:preview-page-down
   )
   local opts=(
     --height=40%
@@ -25,7 +25,8 @@ elif (( $+commands[rg] )); then
 fi
 
 if (( $+commands[tree] )); then
-  export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
+  export FZF_TREE_COMMAND='tree -C -L 2'
+  export FZF_ALT_C_OPTS="--preview '$FZF_TREE_COMMAND {} | head -200'"
 fi
 
 # Auto-completion

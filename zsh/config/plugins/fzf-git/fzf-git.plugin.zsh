@@ -57,6 +57,59 @@ fzf-git-remote() {
   cut -d$'\t' -f1
 }
 
+fzf-git-search() {
+  inside-git-repository || return
+  local query
+  query=$(: | fzf-down --print-query --info hidden --prompt 'Past code> ')
+  [[ -n $query ]] || return
+  git log HEAD --branches --remotes -S$query --date=short --color=always \
+    --format='%C(green)%cd %C(yellow)%h%C(reset) %s (%an)' |
+  GIT_SEARCH=$query fzf --height 50% --border --ansi --no-sort --multi \
+    --header "Commits that added or removed: $query" \
+    --preview 'git log -1 -p --color=always -S"$GIT_SEARCH" {2}' |
+  awk '{ print $2 }'
+}
+
+fzf-git-stash() {
+  inside-git-repository || return
+  git stash list --color=always \
+    --format='%C(yellow)%gd %C(green)(%cr)%C(reset) %s' |
+  fzf-down --ansi --no-sort --multi \
+    --preview 'git stash show -p --include-untracked --color=always {1}' |
+  cut -d' ' -f1
+}
+
+fzf-git-reflog() {
+  inside-git-repository || return
+  git reflog --date=relative --color=always \
+    --format='%C(yellow)%h %C(green)%gd%C(reset) %gs' |
+  fzf-down --ansi --no-sort --multi \
+    --preview 'git show --color=always {1}' |
+  cut -d' ' -f1
+}
+
+fzf-git-file-log() {
+  git -c core.quotePath=false --literal-pathspecs log --follow --name-only \
+    --date=short --color=always \
+    --format='%x01%C(green)%cd %C(yellow)%h%C(reset) %s (%an)%x09%h' -- $1 |
+  awk '/^\001/ { commit = substr($0, 2); next } NF { print commit "\t" $0 }'
+}
+
+fzf-git-history() {
+  inside-git-repository || return
+  local file
+  file=$(
+    git -c core.quotePath=false ls-files |
+    fzf-down --no-multi --scheme=path --prompt 'File> ' \
+      --preview 'git log --oneline --color=always --follow -- {} | head -200'
+  )
+  [[ -n $file ]] || return
+  fzf-git-file-log $file |
+  fzf-down --ansi --no-sort --multi --delimiter='\t' --with-nth=1 \
+    --preview 'git show --color=always {2} -- ":(top,literal)"{3}' |
+  cut -f2
+}
+
 # bindings
 bind-fzf-git-widget() {
   eval "${2}-widget() { local result=\$($2 | join-lines); zle reset-prompt; LBUFFER+=\$result }"
@@ -69,5 +122,9 @@ bind-fzf-git-widget '^gb' fzf-git-branch
 bind-fzf-git-widget '^gt' fzf-git-tag
 bind-fzf-git-widget '^gh' fzf-git-hash
 bind-fzf-git-widget '^gr' fzf-git-remote
+bind-fzf-git-widget '^gs' fzf-git-search
+bind-fzf-git-widget '^gz' fzf-git-stash
+bind-fzf-git-widget '^go' fzf-git-reflog
+bind-fzf-git-widget '^gl' fzf-git-history
 
 unset -f bind-fzf-git-widget
